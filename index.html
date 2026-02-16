@@ -20,6 +20,16 @@ header {
     font-weight: bold;
     color: #3b5323;
 }
+nav button {
+    margin:5px;
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#c7d7b7;
+    color:#2e3d2f;
+}
 section {
     margin: 20px auto;
     padding: 20px;
@@ -27,21 +37,10 @@ section {
     border-radius: 15px;
     box-shadow: 0 0 15px rgba(0,0,0,0.1);
     background:#f8f3e7;
+    display:none;
 }
-button {
-    padding: 12px 20px;
-    font-size: 18px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    background:#c7d7b7;
-    color:#2e3d2f;
+button.action {
     margin-top:10px;
-}
-#result {
-    margin-top: 15px;
-    font-size:18px;
-    font-weight:bold;
 }
 .small-text {
     font-size:12px;
@@ -52,30 +51,19 @@ button {
 </head>
 <body>
 
-<header>رمضان كريم – مرحبًا بك 🌙</header>
+<header>رمضان كريم 🌙</header>
+
+<nav>
+<button onclick="showSection('dailyMessage')">رسالتك اليوم</button>
+<button onclick="showSection('bushra')">بشرى من الله</button>
+<button onclick="showSection('goodDeeds')">تحدي الحسنات</button>
+<button onclick="showSection('challengeAdvice')">✨ تعالى العب معانا – تحدي – نصيحة</button>
+</nav>
 
 <!-- رسالتك اليوم -->
-<section id="daily-message">
+<section id="dailyMessage">
 <h2>رسالتك اليوم</h2>
 <p id="message"></p>
-</section>
-
-<!-- تحدي الحسنات -->
-<section id="good-deeds">
-<h2>تحدي الحسنات</h2>
-<p id="good-deed-text"></p>
-<button onclick="markGoodDeed()">تم التنفيذ ✔</button>
-<div id="good-deed-result"></div>
-</section>
-
-<!-- تعالى العب معانا – تحدي – نصيحة -->
-<section id="challenge-advice">
-<h2>✨ تعالى العب معانا – تحدي – نصيحة ✨</h2>
-<p id="challenge-text"></p>
-<div id="timer-div" style="margin:10px; font-size:18px;"></div>
-<div id="count-div" style="margin:10px; font-size:18px;"></div>
-<button id="btn-challenge">ابدأ التحدي</button>
-<div id="challenge-result"></div>
 </section>
 
 <!-- بشرى من الله -->
@@ -84,9 +72,35 @@ button {
 <p id="bushra-text"></p>
 </section>
 
+<!-- تحدي الحسنات -->
+<section id="goodDeeds">
+<h2>تحدي الحسنات</h2>
+<p id="good-deed-text"></p>
+<button class="action" onclick="markGoodDeed()">تم التنفيذ ✔</button>
+<div id="good-deed-result"></div>
+</section>
+
+<!-- تعالى العب معانا – تحدي – نصيحة -->
+<section id="challengeAdvice">
+<h2>✨ تعالى العب معانا – تحدي – نصيحة ✨</h2>
+<p id="challenge-text"></p>
+<div id="timer-div" style="margin:10px; font-size:18px;"></div>
+<div id="count-div" style="margin:10px; font-size:18px; cursor:pointer;">اضغط هنا للعدّ 🔢</div>
+<button class="action" id="btn-challenge">ابدأ التحدي</button>
+<div id="challenge-result"></div>
+</section>
+
 <p class="small-text">تصميم الموقع: Sohaila</p>
 
 <script>
+// --- وظائف التبويبات ---
+function showSection(id){
+  const sections = ['dailyMessage','bushra','goodDeeds','challengeAdvice'];
+  sections.forEach(s=>{
+    document.getElementById(s).style.display = (s===id)? 'block':'none';
+  });
+}
+
 // --------- رسائل اليوم 30 يوم ----------
 const dailyMessages = [
 "ثق أن اختيار الله لك دائمًا أفضل من اختيارك لنفسك.",
@@ -120,29 +134,7 @@ const dailyMessages = [
 "اذكر نعم الله عليك اليوم.",
 "اقضِ على عادة سيئة اليوم، وستشعر بالخفة."
 ];
-
 document.getElementById("message").innerText = dailyMessages[Math.floor(Math.random()*dailyMessages.length)];
-
-// --------- تحدي الحسنات ----------
-const goodDeeds = [
-"صلِّ على النبي 100 مرة",
-"قل 50 استغفار الآن",
-"اقرأ صفحة قرآن",
-"سامح شخصًا أخطأ في حقك",
-"ابتسم في وجه 3 أشخاص",
-"ادعُ دعوة من قلبك الآن",
-"وصل رحمك اليوم",
-"قل الحمد لله 50 مرة"
-];
-let goodDeedDone = false;
-function markGoodDeed(){
-  if(!goodDeedDone){
-    const deed = goodDeeds[Math.floor(Math.random()*goodDeeds.length)];
-    document.getElementById("good-deed-text").innerText = deed;
-    document.getElementById("good-deed-result").innerText = "أحسنت! تم تنفيذ التحدي 💛";
-    goodDeedDone = true;
-  }
-}
 
 // --------- بشرى من الله 50 جملة ----------
 const bushraMessages = [
@@ -202,15 +194,35 @@ const bushraMessages = [
 "احتسب عملك لله.",
 "ثق بالله في كل أمورك."
 ];
-
 document.getElementById("bushra-text").innerText = bushraMessages[Math.floor(Math.random()*bushraMessages.length)];
 
-// --------- تعالى العب معانا – تحدي – نصيحة ----------
+// --------- تحدي الحسنات ----------
+const goodDeeds = [
+"صلِّ على النبي 100 مرة",
+"قل 50 استغفار الآن",
+"اقرأ صفحة قرآن",
+"سامح شخصًا أخطأ في حقك",
+"ابتسم في وجه 3 أشخاص",
+"ادعُ دعوة من قلبك الآن",
+"وصل رحمك اليوم",
+"قل الحمد لله 50 مرة"
+];
+let goodDeedDone = false;
+function markGoodDeed(){
+  if(!goodDeedDone){
+    const deed = goodDeeds[Math.floor(Math.random()*goodDeeds.length)];
+    document.getElementById("good-deed-text").innerText = deed;
+    document.getElementById("good-deed-result").innerText = "أحسنت! تم تنفيذ التحدي 💛";
+    goodDeedDone = true;
+  }
+}
+
+// --------- تعالى العب معانا – تحدي – نصيحة (5 دقائق) ----------
 const challenges = [
 {text:"قول 50 استغفار", target:50},
 {text:"صل على النبي 50 مرة", target:50},
 {text:"قل سبحان الله 50 مرة", target:50},
-{text:"اقرأ صفحة قرآن", target:0}, // بدون عداد
+{text:"اقرأ صفحة قرآن", target:0}, 
 {text:"سامح شخصًا أخطأ في حقك", target:0}, 
 {text:"ابتسم في وجه 3 أشخاص", target:0},
 {text:"ادعُ دعوة صادقة الآن", target:0}
@@ -219,7 +231,7 @@ const challenges = [
 let challengeStarted = false;
 let count = 0;
 let timer;
-let timeLeft = 600; // 10 دقائق
+let timeLeft = 300; // 5 دقائق
 let currentTarget = 0;
 
 document.getElementById("btn-challenge").addEventListener("click", ()=> {
@@ -232,19 +244,23 @@ document.getElementById("btn-challenge").addEventListener("click", ()=> {
   document.getElementById("challenge-result").innerText = "";
   if(currentTarget>0){
     document.getElementById("count-div").innerText = "🔢 0 / "+currentTarget;
-    document.getElementById("timer-div").innerText = "⏳ الوقت المتبقي: 10:00";
-    startTimer();
-  }else{
-    document.getElementById("count-div").innerText = "";
-    document.getElementById("timer-div").innerText = "";
+  } else {
+    document.getElementById("count-div").innerText = "اضغط هنا عند الانتهاء ✔";
   }
+  document.getElementById("timer-div").innerText = "⏳ الوقت المتبقي: 05:00";
+  startTimer();
 });
 
-// سبحة
+// سبحة/العدّ
 document.getElementById("count-div").addEventListener("click", ()=>{
   if(currentTarget>0 && timeLeft>0){
     count++;
     document.getElementById("count-div").innerText = "🔢 "+count+" / "+currentTarget;
+    if(count>=currentTarget){
+      finishChallenge();
+    }
+  } else if(currentTarget===0){
+    finishChallenge();
   }
 });
 
@@ -256,18 +272,18 @@ function startTimer(){
       "⏳ الوقت المتبقي: "+minutes.toString().padStart(2,'0')+":"+seconds.toString().padStart(2,'0');
     timeLeft--;
     if(timeLeft<0){
-      clearInterval(timer);
       finishChallenge();
     }
   },1000);
 }
 
 function finishChallenge(){
+  clearInterval(timer);
   let percent = currentTarget>0 ? Math.min(100,Math.round((count/currentTarget)*100)) : 100;
   let msg = percent>=100 ? "🎉 مبروك! أتممت التحدي بالكامل 👑" : "✨ أنجزت "+percent+"% من التحدي 💛 حاول المرة القادمة";
   document.getElementById("challenge-result").innerHTML = msg;
   challengeStarted = false;
-  timeLeft = 600;
+  timeLeft = 300;
 }
 </script>
 
